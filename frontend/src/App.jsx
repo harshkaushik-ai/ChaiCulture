@@ -1,6 +1,6 @@
 
 import React, { useState, useEffect } from 'react';
-import { motion, useMotionValue, useSpring } from 'framer-motion';
+import { hover, motion, useMotionValue, useSpring } from 'framer-motion';
 
 const App = () => {
   const logoUrl = "https://static.wixstatic.com/media/4f7d9c_3ab929fd1fe54391b82e3fa5101a4330~mv2.png/v1/crop/x_246,y_88,w_533,h_561/fill/w_233,h_245,fp_0.50_0.50,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/ChatGPT%20Image%20May%2029%2C%202025%2C%2006_05_45%20PM-Photoroom%20(1).png";
@@ -119,14 +119,17 @@ const App = () => {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
             />
-            <button className="bg-[#d4af37] text-[#1a1512] px-8 py-4 rounded-xl md:rounded-full uppercase text-[10px] tracking-widest font-bold hover:bg-[#fffdf5] transition-colors duration-500 whitespace-nowrap">
+            <motion.button 
+            whileTap={{scale:0.95}}
+            className="bg-[#d4af37] text-[#1a1512] px-8 py-4 rounded-xl md:rounded-full uppercase text-[10px] tracking-widest font-bold hover:bg-[#fffdf5] transition-colors duration-500 whitespace-nowrap"
+            >
               Notify Me
-            </button>
+            </motion.button>
           </div>
         </motion.div>
 
         {/* Launching Soon Indicator */}
-        <div className="mt-8 mb-8 flex flex-col items-center gap-4">
+        <div className="mt-8 mb-14 flex flex-col items-center gap-4">
           <motion.div 
             initial={{ height: 0 }}
             animate={{ height: 40 }}
@@ -140,7 +143,7 @@ const App = () => {
       </main>
 
       {/* Footer Socials */}
-      <footer className="absolute bottom-10 w-full flex justify-center gap-10 text-[#d4af37]/40">
+      <footer className="absolute mt-6 bottom-10 w-full flex justify-center gap-10 text-[#d4af37]/40">
         {['Instagram', 'Facebook', 'LinkedIn'].map((social, i) => (
           <motion.a 
             key={social}
